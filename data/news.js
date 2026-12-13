@@ -1,4 +1,4 @@
-// Edit this list to add news items (date format: YYYY-MM-DD). Latest items appear on the home page automatically.
+// Edit this list to add news items (date format: YYYY-MM-DD). Items appear newest-first on news.html.
 window.MAVI_NEWS = [
   {
     "date": "2025-07-15",

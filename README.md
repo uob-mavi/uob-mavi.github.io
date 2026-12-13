@@ -43,13 +43,13 @@ Add an entry to [`data/seminars.js`](data/seminars.js):
   "speaker": "Speaker Name",
   "affiliation": "Institution",
   "location": "Room, Building",
-  "onlineLink": "https://teams.microsoft.com/...",
   "bio": "Optional short speaker biography...",
-  "abstract": "Talk abstract..."
+  "abstract": "Talk abstract...",
+  "photos": ["2026-11-10-speaker-1.jpg"]
 }
 ```
 
-Future dates appear under **Upcoming seminars** automatically and move to **Past seminars** once the date passes.
+Place seminar visitor photos inside `images/seminars/` and list their filenames under `"photos"` to show clickable thumbnails beneath the seminar abstract. Future dates appear under **Upcoming seminars** automatically and move to **Past seminars** once the date passes.
 
 ### Add news
 
@@ -65,4 +65,4 @@ Add an entry to [`data/news.js`](data/news.js):
 }
 ```
 
-The latest three items automatically appear at the top of `index.html`, and all items appear on `news.html`.
+All items appear newest-first on `news.html`.

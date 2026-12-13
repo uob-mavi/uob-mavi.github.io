@@ -178,50 +178,6 @@
     });
   }
 
-  function renderLatestNewsStrip() {
-    var container = document.getElementById("latest-news");
-    if (!container) return;
-    var items = (window.MAVI_NEWS || []).slice().sort(function (a, b) {
-      return String(b.date || "").localeCompare(String(a.date || ""));
-    });
-    if (!items.length) return;
-
-    var strip = el("section", "news-strip");
-    var header = el("div", "news-strip-header");
-    header.appendChild(el("h3", null, "Latest news"));
-    var more = el("a", "news-strip-more", "All news →");
-    more.href = "news.html";
-    header.appendChild(more);
-    strip.appendChild(header);
-
-    var list = el("ul", "news-strip-list");
-    items.slice(0, 3).forEach(function (n) {
-      var li = el("li", "news-strip-item");
-      li.appendChild(el("span", "news-strip-date", formatUKDate(n.date)));
-      li.appendChild(document.createTextNode(" "));
-      if (n.link) {
-        var a = document.createElement("a");
-        a.href = n.link;
-        if (isExternalHttp(n.link)) {
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-        }
-        a.appendChild(el("strong", null, n.title));
-        li.appendChild(a);
-      } else {
-        li.appendChild(el("strong", null, n.title));
-      }
-      if (n.summary) {
-        li.appendChild(el("span", "news-strip-summary", " — " + n.summary));
-      }
-      list.appendChild(li);
-    });
-    strip.appendChild(list);
-    container.innerHTML = "";
-    container.appendChild(strip);
-    container.appendChild(document.createElement("hr"));
-  }
-
   function createSeminarItem(s, openAbstract) {
     var row = el("article", "seminar-item");
     var metaLine = el("span", "item-meta");
@@ -231,14 +187,6 @@
       metaParts.push(s.location.toLowerCase() === "online" ? "Online" : "Room: " + s.location);
     }
     metaLine.appendChild(document.createTextNode(metaParts.join(" · ")));
-    if (s.onlineLink) {
-      metaLine.appendChild(document.createTextNode(" · "));
-      var teams = el("a", "seminar-teams-link", "Teams link");
-      teams.href = s.onlineLink;
-      teams.target = "_blank";
-      teams.rel = "noopener noreferrer";
-      metaLine.appendChild(teams);
-    }
     row.appendChild(metaLine);
     row.appendChild(el("h4", "item-title", s.title));
 
@@ -274,7 +222,151 @@
       details.appendChild(body);
       row.appendChild(details);
     }
+
+    if (Array.isArray(s.photos) && s.photos.length) {
+      var gallery = el("div", "seminar-photos");
+      var caption = (s.speaker ? s.speaker + " — " : "") + s.title;
+      s.photos.forEach(function (filename, idx) {
+        var btn = el("button", "seminar-thumb-btn");
+        btn.type = "button";
+        btn.setAttribute(
+          "aria-label",
+          "Enlarge photo " + (idx + 1) + (s.speaker ? " from " + s.speaker + "'s visit" : "")
+        );
+        var img = document.createElement("img");
+        img.className = "seminar-thumb";
+        img.src = "images/seminars/" + encodeURIComponent(filename);
+        img.alt = s.speaker ? s.speaker + " visiting Bristol MaVi" : s.title;
+        img.loading = "lazy";
+        btn.appendChild(img);
+        btn.addEventListener("click", function () {
+          openLightbox(s.photos, idx, caption);
+        });
+        gallery.appendChild(btn);
+      });
+      row.appendChild(gallery);
+    }
     return row;
+  }
+
+  var lightboxState = null;
+
+  function getLightbox() {
+    if (lightboxState) return lightboxState;
+
+    var dialog = el("dialog", "photo-lightbox");
+    dialog.setAttribute("aria-label", "Seminar photo viewer");
+
+    var frame = el("div", "lightbox-frame");
+    var closeBtn = el("button", "lightbox-close", "×");
+    closeBtn.type = "button";
+    closeBtn.setAttribute("aria-label", "Close photo");
+
+    var stage = el("div", "lightbox-stage");
+    var prevBtn = el("button", "lightbox-nav lightbox-prev", "‹");
+    prevBtn.type = "button";
+    prevBtn.setAttribute("aria-label", "Previous photo");
+
+    var img = document.createElement("img");
+    img.className = "lightbox-img";
+    img.alt = "";
+
+    var nextBtn = el("button", "lightbox-nav lightbox-next", "›");
+    nextBtn.type = "button";
+    nextBtn.setAttribute("aria-label", "Next photo");
+
+    var captionEl = el("div", "lightbox-caption");
+
+    stage.appendChild(prevBtn);
+    stage.appendChild(img);
+    stage.appendChild(nextBtn);
+    frame.appendChild(closeBtn);
+    frame.appendChild(stage);
+    frame.appendChild(captionEl);
+    dialog.appendChild(frame);
+    document.body.appendChild(dialog);
+
+    var state = {
+      dialog: dialog,
+      img: img,
+      prevBtn: prevBtn,
+      nextBtn: nextBtn,
+      closeBtn: closeBtn,
+      captionEl: captionEl,
+      photos: [],
+      index: 0,
+      caption: ""
+    };
+
+    function isOpen() {
+      return Boolean(dialog.open || dialog.getAttribute("open") !== null);
+    }
+
+    function showAt(idx) {
+      if (!state.photos.length) return;
+      state.index = (idx + state.photos.length) % state.photos.length;
+      state.img.src = "images/seminars/" + encodeURIComponent(state.photos[state.index]);
+      state.img.alt = state.caption;
+      var suffix = state.photos.length > 1
+        ? " (" + (state.index + 1) + " / " + state.photos.length + ")"
+        : "";
+      state.captionEl.textContent = state.caption + suffix;
+      var multi = state.photos.length > 1;
+      state.prevBtn.hidden = !multi;
+      state.nextBtn.hidden = !multi;
+    }
+
+    function close() {
+      if (typeof dialog.close === "function" && dialog.open) {
+        dialog.close();
+      } else {
+        dialog.open = false;
+        if (typeof dialog.removeAttribute === "function") {
+          dialog.removeAttribute("open");
+        }
+      }
+    }
+
+    closeBtn.addEventListener("click", close);
+    prevBtn.addEventListener("click", function () {
+      showAt(state.index - 1);
+    });
+    nextBtn.addEventListener("click", function () {
+      showAt(state.index + 1);
+    });
+    dialog.addEventListener("click", function (e) {
+      if (e.target === dialog) close();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!isOpen()) return;
+      if (e.key === "ArrowLeft" && state.photos.length > 1) {
+        e.preventDefault();
+        showAt(state.index - 1);
+      } else if (e.key === "ArrowRight" && state.photos.length > 1) {
+        e.preventDefault();
+        showAt(state.index + 1);
+      } else if (e.key === "Escape") {
+        close();
+      }
+    });
+
+    state.showAt = showAt;
+    state.close = close;
+    lightboxState = state;
+    return state;
+  }
+
+  function openLightbox(photos, index, caption) {
+    var lb = getLightbox();
+    lb.photos = photos.slice();
+    lb.caption = caption || "";
+    lb.showAt(index || 0);
+    if (typeof lb.dialog.showModal === "function") {
+      if (!lb.dialog.open) lb.dialog.showModal();
+    } else {
+      lb.dialog.open = true;
+      lb.dialog.setAttribute("open", "");
+    }
   }
 
   function renderSeminarsPage() {
@@ -388,7 +480,6 @@
     initNav();
     var page = document.body.getAttribute("data-page");
     if (page === "people") {
-      renderLatestNewsStrip();
       renderPeopleGroups(document.getElementById("people-root"), window.MAVI_PEOPLE || [], CURRENT_GROUPS);
     } else if (page === "alumni") {
       renderPeopleGroups(document.getElementById("alumni-root"), window.MAVI_PEOPLE || [], ALUMNI_GROUPS);

@@ -200,57 +200,6 @@ main {
 }
 
 /* ==========================================================================
-   Compact Latest News Strip (on landing page)
-   ========================================================================== */
-.news-strip {
-  margin-bottom: 1.75rem;
-}
-
-.news-strip-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.55rem;
-}
-
-.news-strip-header h3 {
-  margin: 0;
-  font-size: 1rem;
-  color: #0095a9;
-}
-
-.news-strip-more {
-  font-size: 0.78rem;
-}
-
-.news-strip-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.news-strip-item {
-  font-size: 0.8rem;
-  margin-bottom: 0.4rem;
-  line-height: 1.5;
-}
-
-.news-strip-item:last-child {
-  margin-bottom: 0;
-}
-
-.news-strip-date {
-  color: #8c8c8c;
-  font-size: 0.75rem;
-  margin-right: 0.3rem;
-}
-
-.news-strip-summary {
-  color: #666666;
-}
-
-/* ==========================================================================
    People Portrait Grid (Borderless, Centered, Auto-Cropped)
    ========================================================================== */
 .people-section {
@@ -451,8 +400,120 @@ a.person-name:hover,
   color: #666666;
 }
 
-.seminar-teams-link {
-  font-weight: 400;
+.seminar-photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.seminar-thumb-btn {
+  padding: 0;
+  border: 1px solid #e6e6e6;
+  border-radius: 4px;
+  background: #fafafa;
+  cursor: zoom-in;
+  overflow: hidden;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.seminar-thumb-btn:hover,
+.seminar-thumb-btn:focus-visible {
+  border-color: #0095a9;
+}
+
+.seminar-thumb {
+  width: 185px;
+  height: 132px;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-lightbox {
+  border: none;
+  padding: 0;
+  margin: auto;
+  max-width: min(92vw, 960px);
+  max-height: 92vh;
+  background: transparent;
+  overflow: visible;
+}
+
+.photo-lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.82);
+}
+
+.lightbox-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.lightbox-stage {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.lightbox-img {
+  max-width: min(82vw, 860px);
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: 4px;
+  display: block;
+  background: #111111;
+}
+
+.lightbox-close,
+.lightbox-nav {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  width: 36px;
+  height: 36px;
+  font-size: 1.25rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.lightbox-close {
+  align-self: flex-end;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.lightbox-caption {
+  color: #f0f0f0;
+  font-size: 0.78rem;
+  text-align: center;
+  max-width: 80vw;
+}
+
+@media (max-width: 640px) {
+  .seminar-thumb {
+    width: 145px;
+    height: 104px;
+  }
+
+  .lightbox-stage {
+    gap: 0.3rem;
+  }
+
+  .lightbox-nav {
+    width: 30px;
+    height: 30px;
+    font-size: 1rem;
+  }
 }
 
 .news-summary {
