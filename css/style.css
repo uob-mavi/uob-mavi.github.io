@@ -1,0 +1,509 @@
+/* ==========================================================================
+   Bristol MaVi — Minimalist Editorial Stylesheet (Jekyll-free)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: "Open Sans", "Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+@media (min-width: 38em) {
+  html {
+    font-size: 20px;
+  }
+}
+
+body {
+  color: #515151;
+  background-color: #ffffff;
+  -webkit-text-size-adjust: 100%;
+}
+
+a {
+  color: #0095a9;
+  text-decoration: none;
+}
+
+a:hover,
+a:focus {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid #0095a9;
+  outline-offset: 2px;
+}
+
+h1, h2, h3, h4 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-family: "Open Sans", "Source Sans Pro", sans-serif;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #333333;
+  letter-spacing: -0.02rem;
+}
+
+h2 {
+  font-size: 1.55rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  font-weight: 300;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #eeeeee;
+  margin: 1.75rem 0;
+}
+
+.container {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ==========================================================================
+   Navbar
+   ========================================================================== */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e7e7e7;
+}
+
+.site-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  gap: 1rem;
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.nav-brand img {
+  display: block;
+  height: 38px;
+  width: auto;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+  padding: 0.35rem 0.5rem;
+  color: #515151;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #666666;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus {
+  color: #333333;
+  text-decoration: none;
+}
+
+.nav-links a.is-active {
+  color: #0095a9;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.85rem 1.25rem 1rem;
+    background: #ffffff;
+    border-bottom: 1px solid #e7e7e7;
+  }
+
+  .nav-links.is-open {
+    display: flex;
+  }
+}
+
+/* ==========================================================================
+   Main Content & Group Photo
+   ========================================================================== */
+main {
+  padding-top: 2rem;
+  padding-bottom: 1rem;
+}
+
+.group-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+  margin: 1rem 0 1.5rem;
+}
+
+/* ==========================================================================
+   Compact Latest News Strip (on landing page)
+   ========================================================================== */
+.news-strip {
+  margin-bottom: 1.75rem;
+}
+
+.news-strip-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.55rem;
+}
+
+.news-strip-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #0095a9;
+}
+
+.news-strip-more {
+  font-size: 0.78rem;
+}
+
+.news-strip-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.news-strip-item {
+  font-size: 0.8rem;
+  margin-bottom: 0.4rem;
+  line-height: 1.5;
+}
+
+.news-strip-item:last-child {
+  margin-bottom: 0;
+}
+
+.news-strip-date {
+  color: #8c8c8c;
+  font-size: 0.75rem;
+  margin-right: 0.3rem;
+}
+
+.news-strip-summary {
+  color: #666666;
+}
+
+/* ==========================================================================
+   People Portrait Grid (Borderless, Centered, Auto-Cropped)
+   ========================================================================== */
+.people-section {
+  margin-top: 1.5rem;
+}
+
+.people-section h3 {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 200px));
+  justify-content: center;
+  gap: 1.5rem 1.2rem;
+}
+
+.person-item {
+  text-align: center;
+}
+
+.person-photo {
+  width: 100%;
+  aspect-ratio: 200 / 230;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 5px;
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+.person-placeholder {
+  width: 100%;
+  aspect-ratio: 200 / 230;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f2f5f6;
+  color: #0095a9;
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.person-name {
+  font-size: 18px;
+  font-weight: 400;
+  color: #333333;
+  line-height: 1.3;
+  display: block;
+  text-decoration: none;
+}
+
+a.person-name:hover,
+.person-item:hover a.person-name {
+  color: #c42929;
+  text-decoration: none;
+}
+
+.person-affiliation {
+  display: block;
+  font-size: 0.72rem;
+  color: #8c8c8c;
+  margin-top: 0.2rem;
+  line-height: 1.35;
+}
+
+.alumni-callout {
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+/* ==========================================================================
+   Seminars & News Pages
+   ========================================================================== */
+.page-heading {
+  color: #0095a9;
+  margin-bottom: 1rem;
+}
+
+.section-subheading {
+  font-size: 1rem;
+  color: #333333;
+  margin: 1.5rem 0 0.9rem;
+}
+
+.year-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.78rem;
+  color: #999999;
+}
+
+.year-filter-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  color: #777777;
+  cursor: pointer;
+}
+
+.year-filter-btn:hover {
+  color: #c42929;
+  text-decoration: underline;
+}
+
+.year-filter-btn.is-active {
+  color: #0095a9;
+  font-weight: 600;
+}
+
+.seminar-list,
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.seminar-item,
+.news-item {
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.seminar-item:last-child,
+.news-item:last-child {
+  border-bottom: none;
+}
+
+.item-meta {
+  display: block;
+  font-size: 0.74rem;
+  color: #888888;
+  margin-bottom: 0.2rem;
+}
+
+.item-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #333333;
+  margin: 0 0 0.25rem;
+  line-height: 1.35;
+}
+
+.item-speaker {
+  font-size: 0.82rem;
+  color: #515151;
+  margin-bottom: 0.35rem;
+}
+
+.item-speaker span {
+  color: #888888;
+}
+
+.seminar-abstract {
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+}
+
+.seminar-abstract summary {
+  cursor: pointer;
+  color: #0095a9;
+  font-size: 0.76rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.seminar-abstract summary:hover {
+  color: #c42929;
+}
+
+.seminar-abstract-text {
+  margin-top: 0.45rem;
+  color: #515151;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.seminar-abstract-text p {
+  margin: 0 0 0.55rem;
+  font-size: inherit;
+}
+
+.seminar-abstract-text p:last-child {
+  margin-bottom: 0;
+}
+
+.seminar-bio {
+  padding-top: 0.5rem;
+  border-top: 1px solid #f0f0f0;
+  color: #666666;
+}
+
+.seminar-teams-link {
+  font-weight: 400;
+}
+
+.news-summary {
+  font-size: 0.84rem;
+  color: #515151;
+  margin: 0.25rem 0 0;
+  line-height: 1.55;
+}
+
+.news-link {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+}
+
+/* ==========================================================================
+   Minimal Centered Footer
+   ========================================================================== */
+.site-footer {
+  text-align: center;
+  padding: 0 0 2.5rem;
+  font-size: 0.8rem;
+}
+
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.15rem;
+}
+
+.footer-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.footer-logos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.footer-logo-mavi {
+  width: 190px;
+  height: auto;
+}
+
+.footer-logo-uob {
+  width: 135px;
+  height: auto;
+}

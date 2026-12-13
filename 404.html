@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Not Found — Bristol MaVi</title>
+  <link rel="icon" href="/images/logo/mavi-logo-new.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;1,300&family=Source+Sans+Pro:wght@300;600&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+  <script>
+    (function () {
+      var p = window.location.pathname.replace(/\/+$/, "").toLowerCase();
+      if (p === "/people/alumni") window.location.replace("/alumni.html");
+      else if (p === "/people") window.location.replace("/");
+      else if (p === "/meetings") window.location.replace("/seminars.html");
+      else if (p === "/news") window.location.replace("/news.html");
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container site-nav-inner">
+      <a class="nav-brand" href="/index.html">
+        <img src="/images/logo/mavi-logo-new.png" alt="Bristol MaVi">
+      </a>
+      <ul class="nav-links">
+        <li><a href="/index.html">People</a></li>
+        <li><a href="/seminars.html">Seminars</a></li>
+        <li><a href="/news.html">News</a></li>
+        <li><a href="/Summer@MaVi.html">Summer@MaVi</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <h3>404 — Page not found</h3>
+    <p>Sorry, the page you are looking for does not exist or has moved. Return to <a href="/index.html">People</a>, <a href="/seminars.html">Seminars</a>, or <a href="/news.html">News</a>.</p>
+  </main>
+</body>
+</html>
